@@ -30,7 +30,7 @@ Growth teams often have strong top-of-funnel volume but uneven activation, repea
 
 | Finding | Detail |
 | --- | --- |
-| Funnel bottleneck | 33% drop-off between invite sent and first project |
+| Funnel bottleneck | 33% drop-off between invite/intent step and first core action |
 | Overall conversion | 15.7% of signups reach paid |
 | Experiment lift | New onboarding flow lifts activation by **3.2%** (p < 0.001) |
 | Churn risk | Logistic regression identifies at-risk accounts by recency and engagement depth |
@@ -44,8 +44,9 @@ Growth teams often have strong top-of-funnel volume but uneven activation, repea
 | SQL modeling | DuckDB (staging views + analytical marts) |
 | Analysis | pandas, statsmodels, scikit-learn |
 | Dashboard | Streamlit + Plotly |
+| Data quality | Custom Python pre-mart validation gate (`python/src/validate_data.py`) |
 | Documentation | Sphinx (reStructuredText) + Markdown notes |
-| Environment | pyenv / venv + hatchling |
+| Environment | `venv` (Windows) / `pyenv` + hatchling |
 
 ## Architecture
 
@@ -54,9 +55,13 @@ Synthetic Data (Parquet)
     ↓  generate_data.py
 DuckDB SQL Staging Views
     ↓  stg_*.sql
+Pre-Mart Data Quality Gate
+    ↓  python/src/validate_data.py (row counts, duplicates, key nulls, bounds)
 DuckDB SQL Mart Tables
     ↓  mart_*.sql → Parquet exports
 Python Analysis
     ↓  analysis.py (funnel, cohort, A/B test, churn)
 Streamlit Dashboard
-    └  4 interactive pages
+    └  4 interactive pages (`streamlit_app/app.py`)
+
+    
